@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Защита практики: вопросы комиссии</title>
+<meta name="description" content="Тренажёр для защиты практики: вопросы комиссии по трём отчётам (сайт приюта, игра на Unity, сайт о еде) с подсказками-ответами.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf0f5; --paper:#ffffff; --ink:#1b2433; --ink-soft:#56627a; --line:#d5dbe6;
+  --general:#2f4a7d; --shelter:#b8620f; --unity:#5646d0; --food:#1f7f55; --cross:#8a3f6b;
+  --accent:var(--general);
+  --serif:"PT Serif",Georgia,"Times New Roman",serif;
+  --sans:"PT Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10151f; --paper:#19212f; --ink:#e9eef7; --ink-soft:#a2aec4; --line:#2c3748;
+    --general:#8fb0f0; --shelter:#f0a35c; --unity:#a79bff; --food:#62d19c; --cross:#e49ac6;}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:860px;margin:0 auto;padding:0 1rem}
+header.top{padding:2.2rem 0 1rem}
+h1{font:700 clamp(1.7rem,4.6vw,2.5rem)/1.15 var(--serif);margin:0 0 .5rem;letter-spacing:-.01em}
+.lead{margin:0;color:var(--ink-soft);max-width:62ch}
+.summary{margin:1.1rem 0 0;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;color:var(--ink-soft);font-size:.95rem}
+.bar{flex:1 1 160px;max-width:300px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:.6rem 0 .3rem;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:thin}
+.tab{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px 10px 4px 4px;
+  padding:.45rem .8rem .5rem;cursor:pointer;min-width:7.5rem}
+.tab b{font-size:.98rem;line-height:1.2}
+.tab span{font-size:.8rem;color:var(--ink-soft)}
+.tab[aria-selected=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.tab[aria-selected=true] span{color:rgba(255,255,255,.85)}
+@media (prefers-color-scheme:dark){.tab[aria-selected=true]{color:#0e1420}.tab[aria-selected=true] span{color:rgba(14,20,32,.8)}}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.search{flex:1 1 220px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.5rem .75rem}
+button.btn{font:inherit;font-size:.92rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.45rem .75rem;cursor:pointer}
+button.btn[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chk{display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;color:var(--ink-soft);cursor:pointer}
+
+main{padding:1.1rem 0 3rem}
+.card{--c:var(--accent);background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;margin:0 0 .85rem;padding:1rem 1.1rem}
+.card.done{opacity:.72}
+.head{display:flex;gap:.8rem;align-items:flex-start}
+.n{flex:0 0 auto;min-width:1.9rem;font:700 1rem/1.6 var(--serif);color:var(--c)}
+.q{flex:1;margin:0;font:700 1.12rem/1.45 var(--serif)}
+.badge{display:inline-block;font-size:.78rem;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:0 .5rem;margin-bottom:.3rem;font-family:var(--sans);font-weight:400}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.7rem;padding-left:2.7rem;flex-wrap:wrap}
+.hintbtn{font:inherit;font-weight:700;font-size:.95rem;color:var(--c);background:none;border:1.5px solid var(--c);border-radius:99px;padding:.3rem .95rem;cursor:pointer}
+.hintbtn[aria-expanded=true]{background:var(--c);color:var(--paper)}
+.ans{display:none;margin:.8rem 0 0 2.7rem;padding:.8rem 1rem;border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 30%,var(--paper))}
+.ans.open{display:block;animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ans.open{animation:none}.bar i{transition:none}}
+.ans p{margin:.2rem 0 .6rem}.ans ul{margin:.2rem 0 .6rem;padding-left:1.25rem}.ans li{margin:.2rem 0}
+.ans>:last-child{margin-bottom:0}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
+.check{margin-top:.7rem;padding:.55rem .8rem;border-left:4px solid var(--shelter);background:color-mix(in srgb,var(--shelter) 12%,var(--paper));border-radius:0 6px 6px 0;font-size:.95rem}
+.check b{display:block}
+.empty{padding:2rem 1rem;text-align:center;color:var(--ink-soft)}
+footer{padding:1.5rem 0 2.5rem;color:var(--ink-soft);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:560px){.row,.ans{margin-left:0;padding-left:0}.ans{padding-left:.8rem}.q{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Защита практики: вопросы комиссии</h1>
+    <p class="lead">Прочитайте вопрос, ответьте вслух, потом откройте подсказку и сверьтесь. Отмечайте «Знаю» — прогресс сохраняется в браузере.</p>
+    <div class="summary"><span id="total"></span><div class="bar" aria-hidden="true"><i id="barfill"></i></div></div>
+  </header>
+
+  <div class="sticky">
+    <div class="tabs" role="tablist" aria-label="Проекты" id="tabs"></div>
+  </div>
+
+  <div class="tools">
+      <input class="search" id="search" type="search" placeholder="Поиск по всем вопросам и ответам" aria-label="Поиск">
+      <button class="btn" id="shuffle" aria-pressed="false" title="Случайный порядок вопросов">Перемешать</button>
+      <label class="chk"><input type="checkbox" id="onlyNew"> Только невыученные</label>
+      <button class="btn" id="expand">Раскрыть все</button>
+      <button class="btn" id="collapse">Скрыть все</button>
+    </div>
+
+  <main id="list"></main>
+
+  <footer>
+    <button class="btn" id="reset">Сбросить прогресс</button>
+    <p>Ответы составлены по отчётам о практике. Там, где в ответе есть пометка «Проверьте в своём файле», сверьтесь с вашим документом и отвечайте так, как написано у вас.</p>
+  </footer>
+</div>
+
+<script src="questions.js"></script>
+<script>
+(function(){
+  'use strict';
+  var KEY = 'practice-quiz-v1';
+  var COLORS = {general:'--general',shelter:'--shelter',unity:'--unity',food:'--food',cross:'--cross'};
+  var state = {tab:'general', shuffle:false, onlyNew:false, open:{}, order:null};
+  var known = {};
+  try { known = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { known = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(known)); } catch(e) {} }
+
+  var Q = window.QUESTIONS.map(function(x, i){ x.id = x.set + '-' + (i + 1); return x; });
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); }
+  function inSet(id){ return Q.filter(function(x){ return x.set === id; }); }
+  function setName(id){ return window.SETS.filter(function(s){ return s.id === id; })[0].name; }
+
+  /* --- вкладки --- */
+  function renderTabs(){
+    var h = '';
+    window.SETS.forEach(function(s){
+      var qs = inSet(s.id), d = qs.filter(function(x){ return known[x.id]; }).length;
+      h += '<button class="tab" role="tab" data-id="' + s.id + '" style="--c:var(' + COLORS[s.id] + ')" aria-selected="' + (state.tab === s.id) + '">' +
+           '<b>' + esc(s.name) + '</b><span>' + esc(s.hint) + ' · ' + d + '/' + qs.length + '</span></button>';
+    });
+    $('#tabs').innerHTML = h;
+    var done = Q.filter(function(x){ return known[x.id]; }).length;
+    $('#total').textContent = 'Выучено ' + done + ' из ' + Q.length + ' вопросов';
+    $('#barfill').style.width = (100 * done / Q.length) + '%';
+    document.documentElement.style.setProperty('--accent', 'var(' + COLORS[state.tab] + ')');
+  }
+
+  /* --- список --- */
+  function shuffled(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function visible(){
+    var term = $('#search').value.trim().toLowerCase();
+    var list = term ? Q.filter(function(x){
+      return (x.q + ' ' + x.a.replace(/<[^>]+>/g, ' ')).toLowerCase().indexOf(term) !== -1;
+    }) : inSet(state.tab);
+    if (state.onlyNew) list = list.filter(function(x){ return !known[x.id]; });
+    if (state.shuffle && !term){
+      if (!state.order || state.order.tab !== state.tab) state.order = {tab: state.tab, ids: shuffled(inSet(state.tab)).map(function(x){ return x.id; })};
+      var pos = {}; state.order.ids.forEach(function(id, i){ pos[id] = i; });
+      list = list.slice().sort(function(a, b){ return pos[a.id] - pos[b.id]; });
+    }
+    return {list: list, term: term};
+  }
+  function render(){
+    var v = visible(), h = '';
+    v.list.forEach(function(x, i){
+      var open = !!state.open[x.id], done = !!known[x.id];
+      h += '<article class="card' + (done ? ' done' : '') + '" style="--c:var(' + COLORS[x.set] + ')" data-id="' + x.id + '">' +
+        '<div class="head"><div class="n">' + (i + 1) + '</div><div style="flex:1">' +
+        (v.term ? '<span class="badge">' + esc(setName(x.set)) + '</span>' : '') +
+        '<h2 class="q">' + esc(x.q) + '</h2></div></div>' +
+        '<div class="row"><button class="hintbtn" data-act="hint" aria-expanded="' + open + '" aria-controls="a-' + x.id + '">' + (open ? 'Скрыть подсказку' : 'Подсказка') + '</button>' +
+        '<label class="chk"><input type="checkbox" data-act="known"' + (done ? ' checked' : '') + '> Знаю</label></div>' +
+        '<div class="ans' + (open ? ' open' : '') + '" id="a-' + x.id + '">' + x.a +
+        (x.check ? '<div class="check"><b>Проверьте в своём файле</b>' + esc(x.check) + '</div>' : '') + '</div></article>';
+    });
+    if (!v.list.length) h = '<div class="empty">' + (v.term ? 'Ничего не найдено. Измените запрос.' : 'Все вопросы в этом разделе отмечены как выученные. Снимите фильтр «Только невыученные», чтобы повторить их.') + '</div>';
+    $('#list').innerHTML = h;
+    renderTabs();
+  }
+
+  /* --- события --- */
+  $('#tabs').addEventListener('click', function(e){
+    var b = e.target.closest('.tab'); if (!b) return;
+    state.tab = b.dataset.id; $('#search').value = ''; state.order = null;
+    history.replaceState(null, '', '#' + state.tab); render(); window.scrollTo(0, 0);
+  });
+  $('#list').addEventListener('click', function(e){
+    var card = e.target.closest('.card'); if (!card) return;
+    var id = card.dataset.id, act = e.target.dataset.act;
+    if (act === 'hint'){
+      state.open[id] = !state.open[id];
+      var ans = card.querySelector('.ans');
+      ans.classList.toggle('open', state.open[id]);
+      e.target.setAttribute('aria-expanded', state.open[id]);
+      e.target.textContent = state.open[id] ? 'Скрыть подсказку' : 'Подсказка';
+    }
+  });
+  $('#list').addEventListener('change', function(e){
+    if (e.target.dataset.act !== 'known') return;
+    var id = e.target.closest('.card').dataset.id;
+    if (e.target.checked) known[id] = 1; else delete known[id];
+    save();
+    if (state.onlyNew) render(); else { e.target.closest('.card').classList.toggle('done', !!known[id]); renderTabs(); }
+  });
+  $('#search').addEventListener('input', render);
+  $('#onlyNew').addEventListener('change', function(e){ state.onlyNew = e.target.checked; render(); });
+  $('#shuffle').addEventListener('click', function(e){
+    state.shuffle = !state.shuffle; state.order = null;
+    e.target.setAttribute('aria-pressed', state.shuffle);
+    e.target.textContent = state.shuffle ? 'Порядок как в отчёте' : 'Перемешать';
+    render();
+  });
+  $('#expand').addEventListener('click', function(){ visible().list.forEach(function(x){ state.open[x.id] = true; }); render(); });
+  $('#collapse').addEventListener('click', function(){ state.open = {}; render(); });
+  $('#reset').addEventListener('click', function(){
+    if (confirm('Сбросить отметки «Знаю» по всем вопросам?')){ known = {}; save(); render(); }
+  });
+
+  var h = location.hash.replace('#', '');
+  if (COLORS[h]) state.tab = h;
+  render();
+})();
+</script>
+</body>
+</html>
